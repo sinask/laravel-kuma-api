@@ -4,12 +4,6 @@ A Laravel-friendly wrapper around the [Uptime Kuma](https://github.com/louislam/
 simple service class and facade that can be used from any Laravel application to manage monitors, notifications and
 status pages without dealing with the underlying Socket.IO protocol.
 
-## Installation
-
-```bash
-composer require uptime-kuma/laravel-api
-```
-
 If you plan to customise the configuration publish the package config file:
 
 ```bash
