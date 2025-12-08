@@ -3,10 +3,42 @@
 ### Unreleased
 
 #### Features
-- rewrite the project as a Laravel-ready Composer package that exposes a HTTP based client and facade.
-- provide configuration publishing support and sensible defaults for connecting to Uptime Kuma.
-- add PHP enums that mirror core Uptime Kuma concepts such as monitor types and statuses.
-- ship a mocked HTTP test-suite that verifies authentication and error handling flows.
+- Complete rewrite as a Laravel-ready Composer package with HTTP-based client and facade
+- **Comprehensive API Coverage:**
+  - Full CRUD operations for monitors, notifications, proxies, tags
+  - Status page management with incident posting/unpinning
+  - Maintenance window scheduling and management
+  - Docker host integration
+  - API key management
+  - 2FA support (prepare, verify, save, disable, status)
+  - Database operations (size, shrink, backup, restore, clear events/statistics)
+  - Metrics endpoints (avgPing, uptime, certInfo, heartbeats)
+  - Settings management and password change
+- **Data Transfer Objects (DTOs):**
+  - Monitor, Notification, Proxy, Tag, StatusPage, Incident
+  - Maintenance, Heartbeat, DockerHost, ApiKey
+  - All DTOs include `fromArray()` and `toArray()` methods
+- **Strongly-typed PHP 8.1+ Enums:**
+  - MonitorType (22 monitor types: HTTP, PING, PORT, DNS, MQTT, databases, etc.)
+  - MonitorStatus (PAUSED, UP, DOWN, PENDING, UNKNOWN)
+  - NotificationType (53+ notification providers)
+  - AuthMethod (NONE, HTTP_BASIC, NTLM, MTLS, OAUTH2_CC)
+  - ProxyProtocol (HTTP, HTTPS, SOCKS, SOCKS4, SOCKS5, SOCKS5H)
+  - MaintenanceStrategy (MANUAL, SINGLE, RECURRING_INTERVAL, RECURRING_WEEKDAY, RECURRING_DAY_OF_MONTH, CRON)
+  - IncidentStyle (INFO, WARNING, DANGER, PRIMARY, LIGHT, DARK)
+  - DockerType (SOCKET, TCP)
+  - HttpMethod (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS)
+  - DnsRecordType (A, AAAA, CAA, CNAME, MX, NS, PTR, SOA, SRV, TXT)
+- **Laravel Integration:**
+  - Service provider with deferred loading
+  - Configuration publishing support
+  - Facade with comprehensive PHPDoc method hints for IDE autocomplete
+  - Dependency injection support
+- **Developer Experience:**
+  - Auto-authentication with configured credentials
+  - Immutable `usingToken()` method for token-based authentication
+  - Comprehensive README documentation with examples
+  - Mocked HTTP test suite for client and DTOs
 
 ### Release 1.2.1
 
