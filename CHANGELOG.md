@@ -3,6 +3,12 @@
 ### Unreleased
 
 #### Features
+- Add Laravel 12 compatibility
+- Bump minimum PHP requirement to 8.2+
+
+### v2.0.0
+
+#### Features
 - Complete rewrite as a Laravel-ready Composer package with HTTP-based client and facade
 - **Comprehensive API Coverage:**
   - Full CRUD operations for monitors, notifications, proxies, tags
